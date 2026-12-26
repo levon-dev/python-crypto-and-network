@@ -1,12 +1,11 @@
-```
-$ python3 CHAP_client.py                                                                                       
-Please provide me a sha256(password+bPlXG)!
-Continue
-```
-
-```
-$ python3 CHAP_server.py                                                                                       14:16:50
+PS C:\Users\User\Downloads\CyberSecurityHomework\python-crypto-and-network\Crypto\HMAC> python HMAC_server.py
 Server started!
-Got new auth attempt '1de266ab81d1beea48406c84a9b4af7c7a7a608af8cfe2066b4f09e8c44b13db'
+Got new message 'Hello from Levon' with HMAC '03238710701b33e03a73ecd9564027adff1ce6b99efed654dd762f0889329bde'
+Will compare client_HMAC '03238710701b33e03a73ecd9564027adff1ce6b99efed654dd762f0889329bde' and server_side_HMAC '03238710701b33e03a73ecd9564027adff1ce6b99efed654dd762f0889329bde' with shared_key 'supersecret'
 Access granted!
-```
+
+PS C:\Users\User\Downloads\CyberSecurityHomework\python-crypto-and-network\Crypto\HMAC> python HMAC_client.py
+Server answered: Please provide me a comma-separated message,hmac
+I send message 'Hello from Levon' with HMAC '03238710701b33e03a73ecd9564027adff1ce6b99efed654dd762f0889329bde' based on password 'supersecret'
+Access granted!
+PS C:\Users\User\Downloads\CyberSecurityHomework\python-crypto-and-network\Crypto\HMAC>
