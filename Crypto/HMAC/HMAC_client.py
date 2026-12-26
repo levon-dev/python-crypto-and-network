@@ -5,7 +5,7 @@ import websockets
 import hashlib
 
 
-def gen_sha1_hmac(message,key):
+def gen_sha256_hmac(message,key):
     '''
     Source: https://ru.wikipedia.org/wiki/HMAC
     '''
@@ -30,26 +30,26 @@ def gen_sha1_hmac(message,key):
     # K0 ⊕ ipad :
     xored_key_bytes_ipad = key_bytes.translate(trans_36)
 
-    # Concatinate last value with hex-encoded message and do SHA1 on it
+    # Concatinate last value with hex-encoded message and do SHA256 on it
     # H( ( K ⊕  ipad ) || text )
-    h1 = hashlib.sha1(xored_key_bytes_ipad + message.encode())
+    h1 = hashlib.sha256(xored_key_bytes_ipad + message.encode())
 
     # Xor each byte with 0x36 constant
     xored_key_bytes_opad = key_bytes.translate(trans_5C)
 
-    # Now concat last value and previous hash-obj and do SHA1 on it
-    return hashlib.sha1(xored_key_bytes_opad + h1.digest()).hexdigest()
+    # Now concat last value and previous hash-obj and do SHA256 on it
+    return hashlib.sha256(xored_key_bytes_opad + h1.digest()).hexdigest()
 
 
 async def try_auth(uri):
     async with websockets.connect(uri) as websocket:
         shared_key = "supersecret"
-        message = "Hello from Kirill"
+        message = "Hello from Levon"
 
-        welcome_message = await websocket.recv()
+        welcome_message = await websocket.recv()  
         print(f"Server answered: {welcome_message}")
 
-        message_HMAC = gen_sha1_hmac(message, shared_key)
+        message_HMAC = gen_sha256_hmac(message, shared_key)
 
         print(f"I send message '{message}' with HMAC '{message_HMAC}' based on password '{shared_key}'")
         client_data = f"{message},{message_HMAC}"
@@ -59,6 +59,5 @@ async def try_auth(uri):
 
         print(answer)
 
-asyncio.get_event_loop().run_until_complete(
-    try_auth('ws://localhost:1234')
-)
+if __name__ == "__main__":
+  asyncio.run(try_auth("ws://localhost:1234"))
